@@ -1,0 +1,9 @@
+#panel .machine-facts{margin:12px 0 16px}
+#panel .machine-facts dd{min-width:0;overflow-wrap:anywhere}
+#page .release-controls{margin:8px 0 16px}
+#page .release-controls button{color:var(--blue)}
+@media(max-width:420px){#panel .summary-block strong{font-size:14px}}
+
+
+@media(max-width:650px){#search span{display:none}}
+@media(max-width:370px){#panel .update-row{gap:7px}#panel .update-row svg{width:26px;height:26px}}

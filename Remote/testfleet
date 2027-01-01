@@ -1,0 +1,20 @@
+#!/bin/sh
+# Keep the tools portable when installed outside the application bundle.
+set -eu
+script=$0
+while [ -L "$script" ]; do
+    link=$(readlink "$script")
+    case "$link" in
+        /*) script=$link ;;
+        *) script=$(dirname "$script")/$link ;;
+    esac
+done
+if ! command -v node >/dev/null 2>&1; then
+    PATH="/opt/homebrew/bin:/usr/local/bin:${HOME}/.local/node/bin:${PATH}"
+    export PATH
+fi
+if ! command -v node >/dev/null 2>&1; then
+    echo "TestFleet needs Node.js 18 or later for inventory and MCP." >&2
+    exit 1
+fi
+exec node "$(dirname "$script")/agent.mjs" "$@"

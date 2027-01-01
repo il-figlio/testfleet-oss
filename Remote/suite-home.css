@@ -1,0 +1,4 @@
+@media(max-width:930px){nav{grid-template-columns:repeat(5,minmax(0,1fr))}nav button{min-width:0;font-size:12px}}
+@media(max-width:380px){body{padding-inline:10px}nav button{font-size:11px}}
+.machine-facts dd{overflow-wrap:anywhere}
+#panel pre{user-select:text;-webkit-user-select:text}

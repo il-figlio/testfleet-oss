@@ -1,0 +1,32 @@
+.build/
+.DS_Store
+.swiftpm/
+.testfleet/
+*.local.xcconfig
+DerivedData/
+*.xcuserdata
+DerivedData.noindex/
+dist/
+
+# Keys and certificates never go in
+*.p8
+*.p12
+*.cer
+*.provisionprofile
+
+# Local owner and remote configuration
+owner.json
+remote.json
+accounts.json
+*.ipa
+*.xcarchive/
+*.log
+Feedback/.wrangler/
+xcuserdata/
+
+.env
+.env.*
+*.pem
+*.key
+*.mobileprovision
+__pycache__/

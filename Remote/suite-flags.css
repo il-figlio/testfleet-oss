@@ -1,0 +1,2 @@
+#panel input[readonly]{border:0;background:var(--wash);font-weight:600}
+#panel .group button[aria-pressed=true]{color:var(--blue);background:#eaf2ff}

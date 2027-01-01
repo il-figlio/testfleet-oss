@@ -1,0 +1,9 @@
+.machine-sync{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.machine-sync button{background:var(--wash);flex:none}
+.machine-identity,.machine-output,.machine-facts{overflow-wrap:anywhere}
+.machine-facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 16px;margin:16px 0}
+.machine-facts dt{color:var(--gray)}
+.machine-facts dd{margin:0;font-weight:550;text-align:right}
+.machine-output{white-space:pre-wrap;color:inherit;font-size:14px;line-height:1.5}
+.machine-row small{text-wrap:pretty}
+@media(max-width:370px){.machine-facts{font-size:13px;gap:10px}.machine-row{gap:8px}}

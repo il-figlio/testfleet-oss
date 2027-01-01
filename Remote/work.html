@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>TestFleet · Changes</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="/work.css"><script src="/suite-machines.js" defer></script><script src="/work.js" defer></script></head>
+<body>
+<header><a href="/" id="back">‹ Apps</a><strong>Changes &amp; Macs</strong><button id="sync">Sync</button></header>
+<main>
+<button id="switch" aria-haspopup="dialog"><img id="logo" alt="" hidden><span><strong id="appName">Connecting…</strong><small id="origin"></small></span><b>Switch</b></button>
+<nav aria-label="Views">
+<button data-view="edit" aria-pressed="true">Edit</button>
+<button data-view="locations">Builds</button>
+<button data-view="machines">Macs</button>
+<button data-view="jobs">History</button>
+</nav>
+<div class="columns">
+<section id="edit">
+<label>App name<input id="name" maxlength="80"></label>
+<label>Agent brief<textarea id="note" rows="2" maxlength="3000" placeholder="What should change?"></textarea></label>
+<div class="line"><label class="file"><input id="upload" type="file" accept="image/png"><span id="uploadName">Choose icon</span></label>
+<label id="reset"><input id="clear" type="checkbox">Use build icon</label></div>
+<button class="primary" id="save">Save to TestFleet</button>
+<button id="discard" hidden>Discard edits</button>
+<h2>Run on this Mac</h2>
+<p id="scope"></p>
+<div class="line"><button id="inspect">Check builds</button><button id="rename">Rename</button><button id="agent">Run Codex</button></div>
+</section>
+<section id="records">
+<h2 id="recordTitle">Builds</h2><div id="locations"></div><div id="machines" hidden></div><div id="jobs" hidden></div>
+</section>
+</div>
+<p role="status" id="status"></p></main>
+<dialog id="panel" aria-labelledby="heading"><div class="top"><h2 id="heading"></h2><button id="done">Done</button></div><div id="body"></div></dialog>
+</body></html>

@@ -1,0 +1,12 @@
+button.beta-danger{color:#b52320;background:#fff1ef;margin-block:10px}
+button.beta-danger:hover{background:#ffe0dd}
+#panel .beta-target{font-weight:600;border-bottom:1px solid #8883;padding:10px 0}
+#panel label{font-weight:600;display:block;overflow-wrap:anywhere}
+#panel label input,#panel textarea{display:block;width:100%;box-sizing:border-box;margin:10px 0;padding:12px;font:inherit;font-weight:400;border:1px solid #8888;border-radius:10px}
+#panel textarea{resize:vertical}
+#panel button:disabled{opacity:.48;cursor:default}
+#panel .group button.primary{background:var(--blue);color:white;width:auto;margin:0}
+#panel .group button.primary:hover{background:#064fb0}
+#panel .group button.primary:disabled{color:var(--gray);background:var(--wash)}
+#panel .group button.beta-danger{color:#ad211d;background:#fff1ef}
+#panel .group button.beta-danger:disabled{color:#6c4747;opacity:1;background:#f6f4f4}

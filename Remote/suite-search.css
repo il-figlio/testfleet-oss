@@ -1,0 +1,8 @@
+.palette-results{max-height:min(54dvh,490px);overflow-y:auto;overscroll-behavior:contain;scroll-padding:4px}
+.palette-results:has(.row){border-top:1px solid var(--line)}
+.palette-results .row[aria-selected=true]{background:#eaf2ff;color:var(--blue);border-radius:9px}
+.palette-results .row[aria-selected=true] small{color:inherit}
+.compare-summary p{margin:5px 0;overflow-wrap:anywhere}
+.compare-summary h2{margin:5px 0;font-size:20px;letter-spacing:-.5px}
+.compare-summary+ h2+pre{font:inherit;line-height:1.5}
+@media(max-height:550px){.palette-results{max-height:calc(88dvh - 160px);min-height:64px}}
