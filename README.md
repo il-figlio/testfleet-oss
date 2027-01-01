@@ -111,7 +111,6 @@ The second command builds that commit, uploads the app to Peach Cloud and uses c
 - API keys are stored as files in `~/.appstoreconnect/testfleet`, readable only by your user. They are not in Keychain.
 - Inventory can be stale or incomplete because it uses cached data and capped scans.
 - The local installer uses ad hoc signing without notarization.
-- The in-app upstream Shipyard links currently open this repository.
 
 ## Demo
 
@@ -135,4 +134,4 @@ The variables turn off Git tag signing for this command only.
 
 ## Credit and license
 
-TestFleet builds on [Shipyard](https://github.com/danromero/shipyard) by Dan Romero. It is available under the MIT License, and the original copyright notice is kept in [LICENSE](LICENSE).
+TestFleet is available under the [MIT License](LICENSE). See [attribution](ATTRIBUTION.md) for upstream credits.
