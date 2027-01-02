@@ -11,8 +11,8 @@
       "layers": [
         {
           "glass": false,
-          "image-name": "Aircraft.svg",
-          "name": "Aircraft"
+          "image-name": "Fleet.svg",
+          "name": "Fleet"
         }
       ],
       "specular": false,
