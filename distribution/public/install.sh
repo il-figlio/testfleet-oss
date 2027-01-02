@@ -1,11 +1,11 @@
 #!/bin/bash
-# TestFleet 0.8.3 · Build a pinned public revision on this Mac.
+# TestFleet 0.8.4 · Build a pinned public revision on this Mac.
 # Keep the body inside a function so a truncated pipe cannot start an install.
 install_testfleet() (
   set -euo pipefail
   umask 077
-  revision=bd4fcc8522d9e95f1865e827549ceb1094d96179
-  digest=7775ce563d57fd85c8eea2106fbe431381f0d08ce997b6005a01c3ff1fcae7af
+  revision=593c1fcb2b2f88aa7f0da938f0502cc777e09170
+  digest=62d4200a1f076aeee6e49b8066bfef9a771254c95c9162b9b42ce74c7a7cf613
   root="${TESTFLEET_INSTALL_ROOT:-$HOME}"
   app="$root/Applications/TestFleet.app"
   cli="$root/.local/bin/testfleet"
@@ -23,7 +23,7 @@ install_testfleet() (
   mkdir -p "$root/Applications" "$root/.local/bin"
   stage="$(mktemp -d "$root/Applications/.testfleet.XXXXXXXX")"
   trap 'rm -r -- "$stage"' EXIT
-  echo 'Downloading TestFleet 0.8.3 from GitHub…'
+  echo 'Downloading TestFleet 0.8.4 from GitHub…'
   curl --proto '=https' --proto-redir '=https' --retry 2 -fsSL \
     "https://codeload.github.com/il-figlio/testfleet-oss/tar.gz/$revision" -o "$stage/source.tgz"
   cd "$stage"
