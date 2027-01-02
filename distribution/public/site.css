@@ -1,57 +1,90 @@
-:root{color-scheme:light;--ink:#171b21;--muted:#555e65;--line:#d8dbdc;--accent:#cc3a1a;--paper:#fafaf8;--panel:#fff;--mono:ui-monospace,"SF Mono",Menlo,monospace}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
-:focus-visible{outline:3px solid #3183f1;outline-offset:4px}
-header,footer,.steps{width:min(1120px,90%);margin:auto;display:flex;justify-content:space-between;align-items:center}
-header{height:86px;border-bottom:1px solid var(--line)}
-.brand,nav,.git{display:flex;align-items:center;gap:10px;font-weight:600}
-.brand{font-size:23px;letter-spacing:-1px}
-nav{font-size:14px;gap:26px}
-nav a,footer a{padding:12px 0}
-.git{border:1px solid var(--line);border-radius:9px;background:var(--panel);padding:10px 16px;gap:8px}
-.git span{font-size:17px;line-height:1}
-nav a:hover,footer a:hover{color:var(--accent)}
-.intro{text-align:center;padding:clamp(48px,6vw,84px) 5% 36px}
-h1{font-size:clamp(50px,7.4vw,104px);line-height:1.01;letter-spacing:-.062em;margin:0;font-weight:650}
-em{font-style:normal;color:var(--accent)}
-.intro p{font-size:clamp(17px,1.5vw,22px);letter-spacing:-.025em;color:var(--muted);line-height:1.42;margin:22px auto 28px;text-wrap:balance}
-.terminal{display:flex;align-items:center;justify-content:space-between;gap:22px;width:fit-content;max-width:100%;margin:auto;background:#1c2026;color:#fff;border-radius:14px;padding:9px 9px 9px 20px;box-shadow:0 3px 6px #1c202616,0 9px 24px #1c202610}
-code{font:14px/1.65 var(--mono);text-align:left;overflow-wrap:anywhere;user-select:all}
-code:before{content:"$ ";color:#ff8b68;user-select:none}
-.terminal button{font-weight:600;font-size:14px;padding:10px 16px;color:white;background:#393e45;border:1px solid #555962;border-radius:8px;min-height:44px}
-.terminal button:hover{background:#535963}
-small{display:block;font-size:13px;margin-top:15px;color:var(--muted)}
-b{margin:0 6px}
-.demo{isolation:isolate;position:relative;padding:0 5%;overflow:hidden}
-.demo:before{content:"";position:absolute;z-index:-2;inset:24px 0 0;background:linear-gradient(#899dae27 1px,transparent 1px),linear-gradient(90deg,#899dae27 1px,transparent 1px),linear-gradient(transparent,#a3bdcf26 46%,transparent);background-size:32px 32px,32px 32px,100% 100%;background-position:center top;mask-image:linear-gradient(transparent,#000 14%,#000 70%,transparent)}
-.demo:after{content:"";position:absolute;inset:0 0 auto;height:300px;background:url('/route.svg') center top/100% 100% no-repeat;z-index:-1}
-.switch{margin:0 auto 25px;display:flex;width:fit-content;border-radius:99px;background:var(--panel);padding:4px;border:1px solid var(--line);box-shadow:0 2px 4px #1c202609}
-.switch button{border-radius:99px;font-size:14px;font-weight:550;padding:11px 18px;color:var(--muted)}
-.switch button:hover{color:var(--accent)}
-.switch button[aria-pressed=true]{color:var(--panel);background:var(--ink)}
-figure{width:min(100%,1040px);margin:auto}
-.shot,.shot img{display:block;border-radius:12px;width:100%;height:auto}
-.shot{box-shadow:0 0 0 1px #26344028,0 10px 15px #1f304110,0 27px 68px -18px #11294245;cursor:zoom-in}
-figcaption{font:13px/1.6 var(--mono);color:var(--muted);text-align:center;padding:38px 0}
-.steps{align-items:flex-start;gap:5%;padding:52px 0 76px}
-article{flex:1;border-top:1px solid var(--line);padding-top:20px}
-article span{font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}
-h2{font-size:25px;letter-spacing:-.045em;margin:16px 0 6px}
-article p{margin:0;color:var(--muted);text-wrap:pretty}
-footer{border-top:1px solid var(--line);padding:21px 0 34px;color:var(--muted);font-size:14px}
-footer a{font-weight:600;color:var(--ink)}
-@media(max-width:760px){
-header{height:70px}.brand{font-size:20px;gap:7px}.brand img{width:31px;height:31px}nav{gap:14px;font-size:13px}.git{padding:11px}
-h1{font-size:clamp(37px,11.45vw,75px);max-width:9em;margin:auto}em{display:block}
-.intro{padding-bottom:30px}.intro p{max-width:390px;margin:18px auto 24px}
-.terminal{gap:10px;padding:10px 9px 10px 13px}.terminal button{padding:8px 11px}code{font-size:13px}
-small{font-size:12px}b{margin:0 2px}
-.demo:after{display:none}.switch{margin-bottom:20px}.switch button{font-size:13px;padding:12px 15px}
-.shot,.shot img{border-radius:6px}figcaption{font-size:12px;padding:26px 6px}
-.steps{display:block;padding:15px 0 36px}article{padding:18px 0 26px}h2{margin:6px 0;font-size:23px}footer{font-size:12px}
+:root {
+  color-scheme: light dark;
+  --paper: #fff;
+  --ink: #000;
+  --text: #282828;
+  --line: #0002;
+  --mono: ui-monospace, "SF Mono", "Fira Code", monospace;
 }
-@media(max-width:520px){nav a:first-child{display:none}}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#121518;--ink:#fafafa;--panel:#202529;--muted:#b6bfc7;--line:#383e45;--accent:#ff8264}.terminal{outline:1px solid var(--line)}}
-@media(max-width:520px){.terminal{display:block;width:100%;position:relative;padding:15px}.terminal button{position:absolute;top:6px;right:7px;font-size:13px;padding:6px 11px;min-height:37px}code{display:block;line-height:1.9}code:before{display:inline}code span{display:inline-block;width:70%}}
+* { box-sizing: border-box }
+html { background: var(--paper) }
+body {
+  color: var(--ink);
+  margin: 0;
+  font: 13px/1.65 system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  image-rendering: pixelated;
+  opacity: .09;
+  z-index: -1;
+}
+#shell { display: flex; min-height: 100vh }
+header { flex: 0 0 200px; padding: 32px 24px; position: sticky; top: 0; height: 100vh }
+header a { font-weight: 500; text-decoration: none }
+header a:hover { text-decoration: underline }
+main { min-width: 0; width: min(820px, 100% - 240px); padding: 40px 0 80px }
+.intro { max-width: 520px }
+h1 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font: 500 clamp(28px,5vw,42px)/1 var(--mono);
+  letter-spacing: -.03em;
+  color: var(--text);
+  margin: 0 0 30px;
+}
+p, figcaption { color: var(--text); font-size: 12px; letter-spacing: .01em; margin: 0 }
+.terminal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 0 0 12px;
+  margin: 28px 0 8px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+code { font: 12px/1.6 var(--mono); overflow-wrap: anywhere; user-select: all }
+a, button { color: inherit; text-underline-offset: 2px }
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font: inherit;
+  text-decoration: underline;
+  padding: 0;
+  min-height: 44px;
+}
+.terminal button { padding: 0 12px; font-size: 12px }
+nav,.switch { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; font-size: 12px }
+nav { margin: 13px 0 25px }
+nav a { padding: 12px 0 }
+main a:not(.shot):hover,button:hover { opacity: .63 }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px }
+.switch { border-top: 1px solid var(--line); padding: 5px 0 }
+.switch button[aria-pressed=true] { text-decoration: none; font-weight: 600 }
+figure { margin: 0 }
+.shot,.shot img { display: block; width: 100%; height: auto; border-radius: 10px }
+.shot { cursor: zoom-in; box-shadow: 0 0 0 1px var(--line), 0 6px 24px #0000000a }
+figcaption { margin-top: 14px }
+@media (max-width:800px) {
+  #shell { flex-direction: column }
+  header { flex: none; height: auto; width: 100%; background: var(--paper); z-index: 1; border-bottom: 1px solid var(--line); padding: 14px 20px }
+  main { width: 100%; padding: 32px 20px 64px }
+  h1 img { width: 32px; height: 32px }
+  h1 { gap: 10px }
+  .shot,.shot img { border-radius: 5px }
+  .terminal { padding-block: 7px }
+  .terminal button { padding-inline: 8px }
+}
+@media (prefers-color-scheme:dark) {
+  :root { --paper: #000; --ink: #fff; --text: #e7e7e7; --line: #fff3 }
+  canvas, h1 img { filter: invert(1) }
+}
