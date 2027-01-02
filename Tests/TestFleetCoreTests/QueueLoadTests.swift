@@ -21,10 +21,10 @@ import Testing
     #expect(snap.internalCommits == 0)
     #expect(snap.pastBuilds.map(\.number) == [2])
 
-    try repo.change("reply", kind: "fix", title: "  Replies send once  ")
+    try repo.change("reply", kind: "fix", title: "  Recordings resume offline  ")
     try repo.write("apple/Reply.swift", "// fix\n")
     try repo.commit("Fix double replies")
-    try repo.change("island", kind: "new", title: "Lobby voice in the Dynamic Island")
+    try repo.change("island", kind: "new", title: "Recording markers on the map")
     try repo.commit("Note the island change")
     try repo.change("android-only", kind: "new", title: "Not for iPhone", places: ["android"])
     try repo.commit("Android note")
@@ -36,7 +36,7 @@ import Testing
     snap = try GitQueue.load(for: repo.entry, fetch: false)
     // New before Fix; the shipped file and the Android-only file stay out.
     #expect(snap.changes.map(\.id) == ["changes/island.json", "changes/reply.json"])
-    #expect(snap.changes.map(\.title) == ["Lobby voice in the Dynamic Island", "Replies send once"])
+    #expect(snap.changes.map(\.title) == ["Recording markers on the map", "Recordings resume offline"])
     #expect(snap.changes.map(\.kind) == [.new, .fix])
     // "Speed up launch" touched the app with no change file. The reply fix is covered by its file; docs are not the app.
     #expect(snap.internalCommits == 1)

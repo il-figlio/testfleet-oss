@@ -1174,7 +1174,7 @@ private struct ReleaseDetailView: View {
         if item.unwatched != nil { return DetailBadge(text: "With Apple", tone: .warn) }
         if item.queueError != nil { return DetailBadge(text: "Offline", tone: .bad) }
         if item.hasNothingToShip { return DetailBadge(text: "Up to Date", tone: .neutral) }
-        return DetailBadge(text: "Ready to Ship", tone: .neutral)
+        return DetailBadge(text: "Ready for TestFlight", tone: .neutral)
     }
 
     // MARK: Native Toolbar
@@ -1255,7 +1255,7 @@ private struct ReleaseDetailView: View {
             let focus = steps.first { $0.status == .active || $0.status == .failed || $0.status == .unwatched }?.id
 
             FlatSection(
-                title: "Pipeline",
+                title: "Release steps",
                 note: item.pipelineNote(at: context.date),
                 shortNote: item.pipelineNote(at: context.date, isShort: true)
             ) {
@@ -1352,7 +1352,7 @@ private struct ReleaseDetailView: View {
 
     private var commitsSection: some View {
         let count = item.commits.count
-        return FlatSection(title: "In This Build", note: "\(count) \(count == 1 ? "commit" : "commits")") {
+        return FlatSection(title: "Changes since the last upload", note: "\(count) \(count == 1 ? "commit" : "commits")") {
             CommitList(commits: item.commits)
         }
     }

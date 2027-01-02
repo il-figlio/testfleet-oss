@@ -157,7 +157,7 @@ extension AppReleaseState {
             fact: isLive ? "Live for \(app.asc.betaGroup)"
                 : finishFailed ? "Live for \(app.asc.betaGroup). \(failedStep == .hooks ? "The hook failed" : "The push failed")"
                 : finishParked ? "Live for \(app.asc.betaGroup). Not pushed"
-                : "Then live for \(app.asc.betaGroup)",
+                : "Access: \(app.asc.betaGroup)",
             status: isLive ? .live : finishFailed ? .failed : finishParked ? .unwatched : .pending,
             duration: nil,
             startedAt: nil,
@@ -213,7 +213,7 @@ extension AppReleaseState {
         case .testing:
             return nil
         case .archiving where failureGuide != nil:
-            return "Retry skips passed tests unless the branch has moved."
+            return "Test results carry over if the commit stays the same."
         case .uploading where failureGuide?.action == .testFlight:
             return "Check the existing upload before retrying."
         case .uploading where failureGuide != nil:
@@ -225,7 +225,7 @@ extension AppReleaseState {
                 ? "The build is live. Retry runs the hook, then the push."
                 : "The build is live. Retry runs only the push."
         default:
-            return "Retry starts at \(Self.stepName(from)). Steps that passed run again only if the branch has moved."
+            return "Resume at \(Self.stepName(from)) for this commit. A new commit restarts the checks."
         }
     }
 
@@ -286,7 +286,7 @@ extension AppReleaseState {
                 return "Uploaded \(PipelineFormat.day(uploaded, now: now)). Not watching"
             }
             return localSecondsLeft(at: now).map {
-                "About \(PipelineFormat.wholeMinutes($0)) min\(isShort ? "" : " on this Mac"), then Apple"
+                "Local estimate: \(PipelineFormat.wholeMinutes($0)) min\(isShort ? "" : " before Apple processing")"
             }
         case .testing, .archiving, .uploading:
             guard let started = runStartedAt.map({ "Started \(PipelineFormat.clock($0))" }) else { return nil }

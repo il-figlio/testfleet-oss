@@ -16,8 +16,8 @@ struct LocalDevConsoleTests {
           {
             "kind": "sim",
             "id": "NON-POOL-1",
-            "name": "Harbor Test",
-            "project": "Harbor",
+            "name": "Fieldnote Test",
+            "project": "Fieldnote",
             "keep": true
           },
           {
@@ -49,8 +49,8 @@ struct LocalDevConsoleTests {
           },
           {
             "kind": "worktree",
-            "id": "/Users/you/code/harbor/.claude/worktrees/release-local",
-            "project": "Harbor"
+            "id": "/Users/you/code/fieldnote/.claude/worktrees/release-local",
+            "project": "Fieldnote"
           },
           {
             "kind": "waiter",
@@ -180,8 +180,8 @@ struct LocalDevConsoleTests {
         )
         let dead = JobRecord(
             id: "job-dead",
-            appName: "Harbor",
-            repoPath: "/Users/you/code/harbor",
+            appName: "Fieldnote",
+            repoPath: "/Users/you/code/fieldnote",
             title: "Stale run",
             pid: 9999,
             status: .running,

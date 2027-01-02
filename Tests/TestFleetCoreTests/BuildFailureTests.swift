@@ -2,11 +2,11 @@ import Foundation
 import Testing
 @testable import TestFleetCore
 
-private let bundle = "com.example.harbor.share"
-private let group = "group.com.example.harbor"
+private let bundle = "com.example.fieldnote.share"
+private let group = "group.com.example.fieldnote"
 private let profile = "iOS Team Provisioning Profile: \(bundle)"
 private let mismatch = """
-xcodebuild failed (65): /Users/you/code/harbor/.testfleet/worktree/apple/Harbor.xcodeproj: error: Provisioning profile "\(profile)" doesn't match the entitlements file's value for the com.apple.security.application-groups entitlement. (in target 'iPhoneShare' from project 'Harbor')
+xcodebuild failed (65): /Users/you/code/fieldnote/.testfleet/worktree/apple/Fieldnote.xcodeproj: error: Provisioning profile "\(profile)" doesn't match the entitlements file's value for the com.apple.security.application-groups entitlement. (in target 'iPhoneShare' from project 'Fieldnote')
 """
 
 @Test func ambiguousSigningErrorNeverInventsAGroup() throws {
@@ -26,7 +26,7 @@ xcodebuild failed (65): /Users/you/code/harbor/.testfleet/worktree/apple/Harbor.
 }
 
 @Test func signingRequiresOneMatchingCurrentProfileAndResolvedEntitlements() {
-    let settings = ["BASE": "com.example.harbor", "ENV": ".dev"]
+    let settings = ["BASE": "com.example.fieldnote", "ENV": ".dev"]
     let data: [String: Any] = [
         "Name": profile, "ApplicationIdentifierPrefix": ["PREFIX"], "ExpirationDate": Date.distantFuture,
         "Entitlements": ["com.apple.developer.team-identifier": "TEAM",
@@ -63,7 +63,7 @@ xcodebuild failed (65): /Users/you/code/harbor/.testfleet/worktree/apple/Harbor.
     #expect(state.error == mismatch)
     #expect(state.failureGuide?.preview == "Missing App Group")
     #expect(state.failureGuide?.steps[1].contains(group) == true)
-    #expect(state.pipelineSteps[1].fact == "iPhoneShare needs an App Group")
+    #expect(state.pipelineSteps[1].fact == "iPhoneShare is missing App Group access")
     state.error = nil
     #expect(state.failureGuide == nil)
     state.error = mismatch
@@ -73,7 +73,7 @@ xcodebuild failed (65): /Users/you/code/harbor/.testfleet/worktree/apple/Harbor.
 @Test func firstBuildFailuresSayWhatToDo() {
     var diagnostics = BuildDiagnostics()
     diagnostics.read("error: exportArchive Cloud signing permission error")
-    diagnostics.read("error: exportArchive No profiles for 'com.example.harbor' were found")
+    diagnostics.read("error: exportArchive No profiles for 'com.example.fieldnote' were found")
     let role = BuildFailure.interpret(diagnostics.detail ?? "", step: .upload)
     #expect(role?.preview == "Key can’t sign")
     #expect(role?.steps.first?.contains("Admin") == true)
@@ -99,7 +99,7 @@ xcodebuild failed (65): /Users/you/code/harbor/.testfleet/worktree/apple/Harbor.
 @Test func compilationAndTestReportsKeepTheUsefulDiagnostic() {
     var compiler = BuildDiagnostics()
     let location = "ShareDestination.swift:78:19"
-    let line = "/tmp/Harbor/Shared/\(location): error: cannot find 'PostingError' in scope"
+    let line = "/tmp/Fieldnote/Shared/\(location): error: cannot find 'PostingError' in scope"
     compiler.read(line)
     compiler.read("error: command failed with exit code 1")
     #expect(compiler.detail == line)

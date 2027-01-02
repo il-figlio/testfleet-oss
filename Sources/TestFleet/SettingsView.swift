@@ -86,7 +86,7 @@ private struct GeneralPane: View {
             }
             Section {
                 Toggle(isOn: $updates) {
-                    Text("Notify me about upstream Shipyard releases")
+                    Text("Notify me about new TestFleet versions")
                     Text("This is TestFleet \(Updates.current)")
                 }
             }
@@ -303,7 +303,7 @@ enum Notifier {
     }
 }
 
-/// Checks the upstream Shipyard project on GitHub. TestFleet never installs one by itself.
+/// Release notifications link to the public TestFleet repository.
 enum Updates {
     static let repo = "https://github.com/il-figlio/testfleet-oss"
     static var current: String { Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "in development" }

@@ -2,11 +2,21 @@
 
 [Website](https://testfleet.roguelitelabs.xyz/) · [Preview options review](docs/preview-options.md)
 
-TestFleet is a macOS app and CLI for shipping iOS builds to TestFlight from your own Mac. It tests, archives and uploads the commit you pushed, then confirms with Apple that only you can install it. It can also list the projects, builds and machines you work with.
+TestFleet tracks iOS builds from a Git commit to a specific TestFlight audience. Find the archive on your Mac, check which changes it includes and verify that Apple gave access to the tester you selected.
 
-![Demo app Harbor with build 55 ready to ship](docs/ready.png)
+![TestFleet running tests for Fieldnote 1.3.0 on macOS](docs/testing.png)
 
-*A sample release in the Mac app. Select a build to see its commits and the steps left before testing.*
+## A build in context
+
+Fieldnote is a fictional trail recorder. These captures come from the Mac app running with sample data.
+
+**Find the archive.** Select a project in Apps on this Mac to compare its branch, local edits and build history. Here build 82 is a dry run. Its presence on disk says nothing about TestFlight availability.
+
+![Studio Mac showing the Fieldnote checkout and its local archives](docs/welcome-builds.png)
+
+**Review the candidate.** Five commits separate this build from the previous upload. Check the source revision and intended tester group before signing.
+
+![Fieldnote’s five commits and estimated release steps](docs/ready.png)
 
 ## Requirements
 
@@ -91,7 +101,7 @@ Keep the file private and restrict its permissions with `chmod 600 ~/.config/tes
 | `testfleet ship APP --owner-only` | Prepares a proposal for review and starts nothing |
 | `testfleet ship APP` | **Runs a live release** |
 
-By default, a live release also commits the new build number and pushes it to your release branch. Set `afterShip` in `release.json` to `pullRequest`, `tag` or `nothing` to change that.
+The default finish step pushes a commit containing the updated build number to the configured branch. Set `afterShip` in `release.json` to `pullRequest`, `tag` or `nothing` to change that.
 
 Test commands and hooks run as your user, so use TestFleet only with repos you trust. A dry run still signs in to Apple and lets Xcode update provisioning.
 
@@ -99,7 +109,7 @@ Test commands and hooks run as your user, so use TestFleet only with repos you t
 
 In this demo, the archive stopped because the provisioning profile lacked an App Group. TestFleet shows which capability to check before retrying.
 
-![Harbor archive failure with App Group repair steps](docs/failed.png)
+![Fieldnote archive failure with App Group repair steps](docs/failed.png)
 
 ## Agents
 
@@ -124,15 +134,18 @@ The second command builds that commit, uploads the app to Peach Cloud and uses c
 - Inventory can be stale or incomplete because it uses cached data and capped scans.
 - The local installer uses ad hoc signing without notarization.
 
-## Demo
+## Reproduce the screenshots
+
+Run the debug executable on a Mac with a graphical session. Each scene uses sample data and exits after saving its window. The inventory fixture avoids reading project folders.
 
 ```sh
-mkdir -p docs
-TESTFLEET_DEMO=ready TESTFLEET_SNAPSHOT="$PWD/docs/ready.png" .build/debug/TestFleet
-TESTFLEET_DEMO=failed TESTFLEET_SNAPSHOT="$PWD/docs/failed.png" .build/debug/TestFleet
+swift build
+for scene in welcome-builds testing ready failed; do
+  case "$scene" in welcome-builds|testing) mode=dark ;; *) mode=light ;; esac
+  TESTFLEET_DEMO="$scene" TESTFLEET_APPEARANCE="$mode" TESTFLEET_WIDTH=1120 \
+    TESTFLEET_SNAPSHOT="$PWD/docs/$scene.png" .build/debug/TestFleet
+done
 ```
-
-Run these after `swift build`. Each one saves a screenshot and quits.
 
 ## Contributing
 

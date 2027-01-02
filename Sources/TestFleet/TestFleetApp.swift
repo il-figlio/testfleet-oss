@@ -140,11 +140,11 @@ final class TestFleetModel {
     func checkForUpdates(isQuiet: Bool) async {
         switch await Updates.check() {
         case .newer(let release):
-            notice = Notice(title: "Shipyard \(release.version) is out", detail: "Upstream release only. You’re running TestFleet \(Updates.current).", url: release.page)
+            notice = Notice(title: "TestFleet \(release.version) is available", detail: "Installed version: \(Updates.current).", url: release.page)
         case .upToDate where !isQuiet:
-            notice = Notice(title: "No newer upstream Shipyard version", detail: "This is TestFleet \(Updates.current).")
+            notice = Notice(title: "No newer TestFleet release", detail: "Installed version: \(Updates.current).")
         case .unreachable where !isQuiet:
-            notice = Notice(title: "Couldn’t check for updates", detail: "GitHub didn’t answer. Try again in a while.")
+            notice = Notice(title: "Couldn’t check for updates", detail: "Try checking GitHub again later.")
         default: break
         }
     }
@@ -619,7 +619,7 @@ struct TestFleetApp: App {
         .defaultLaunchBehavior(.presented)
         .commands {
             CommandGroup(after: .appInfo) {
-                Button("Check Upstream Shipyard Releases…") { Task { await model.checkForUpdates(isQuiet: false) } }
+                Button("Check for TestFleet Updates…") { Task { await model.checkForUpdates(isQuiet: false) } }
             }
             CommandGroup(after: .newItem) {
                 Button("Add App…") { model.addAppPanel() }
@@ -650,7 +650,7 @@ struct TestFleetApp: App {
             }
             CommandMenu("Build") { BuildCommands(model: model) }
             CommandGroup(replacing: .help) {
-                Link("Upstream Shipyard README", destination: URL(string: Updates.repo + "#readme")!)
+                Link("TestFleet Guide", destination: URL(string: Updates.repo + "#readme")!)
             }
         }
 

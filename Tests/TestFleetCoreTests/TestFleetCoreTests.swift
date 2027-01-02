@@ -241,8 +241,8 @@ func ownerDelivery(_ scenario: String) async throws {
     defer { try? FileManager.default.removeItem(at: tmp) }
 
     let run = try RunStore.startRun(
-        appName: "Harbor",
-        repoPath: "/tmp/harbor",
+        appName: "Fieldnote",
+        repoPath: "/tmp/fieldnote",
         mode: .ship,
         source: "gui",
         buildNumber: 57,
@@ -253,25 +253,25 @@ func ownerDelivery(_ scenario: String) async throws {
     run.beginStep(.preflight)
     run.completeStep(.preflight, detail: "ASC OK")
     run.beginStep(.upload)
-    run.log("Uploading Harbor.ipa…")
+    run.log("Uploading Fieldnote.ipa…")
     run.completeStep(.upload, detail: "Uploaded 57")
     run.beginStep(.hooks)
     run.failStep(.hooks, error: "wrangler not found")
 
-    let latest = RunStore.loadLatest(appName: "Harbor", base: tmp)
+    let latest = RunStore.loadLatest(appName: "Fieldnote", base: tmp)
     #expect(latest?.status == .failed)
     #expect(latest?.failedStep == .hooks)
     #expect(latest?.error == "wrangler not found")
     #expect(latest?.completedSteps == [.preflight, .upload])
 
     let logText = try String(contentsOfFile: RunStore.latestLogURL(base: tmp).path, encoding: .utf8)
-    #expect(logText.contains("Uploading Harbor.ipa…"))
+    #expect(logText.contains("Uploading Fieldnote.ipa…"))
     #expect(logText.contains("[FAIL] hooks: wrangler not found"))
 
     // Because .upload succeeded for build 57 and .push did not, it must be auto-resumable for build 57 (and NOT for build 58).
-    let resumable = RunStore.resumableRun(appName: "Harbor", uploadedBuild: 57, base: tmp)
+    let resumable = RunStore.resumableRun(appName: "Fieldnote", uploadedBuild: 57, base: tmp)
     #expect(resumable?.id == run.record.id)
-    #expect(RunStore.resumableRun(appName: "Harbor", uploadedBuild: 58, base: tmp) == nil)
+    #expect(RunStore.resumableRun(appName: "Fieldnote", uploadedBuild: 58, base: tmp) == nil)
 }
 
 @Test func ascClientRetriesTransient503AndNetworkErrors() async throws {
@@ -331,7 +331,7 @@ func ownerDelivery(_ scenario: String) async throws {
     defer { try? FileManager.default.removeItem(at: tmp) }
 
     for i in 1...5 {
-        _ = try RunStore.startRun(appName: "Harbor", repoPath: "/tmp/harbor", mode: .doctor, source: "cli", buildNumber: i, base: tmp)
+        _ = try RunStore.startRun(appName: "Fieldnote", repoPath: "/tmp/fieldnote", mode: .doctor, source: "cli", buildNumber: i, base: tmp)
     }
     RunStore.pruneOldRuns(keep: 3, base: tmp)
     #expect(RunStore.listRuns(limit: 10, base: tmp).count == 3)
@@ -365,20 +365,20 @@ func ownerDelivery(_ scenario: String) async throws {
     }
 
     let iphoneEntry = AppEntry(
-        name: "Harbor",
-        repoPath: "/tmp/harbor",
-        project: "apple/Harbor.xcodeproj",
-        scheme: "Harbor",
-        xcconfig: "apple/Harbor.xcconfig",
+        name: "Fieldnote",
+        repoPath: "/tmp/fieldnote",
+        project: "apple/Fieldnote.xcodeproj",
+        scheme: "Fieldnote",
+        xcconfig: "apple/Fieldnote.xcconfig",
         exportOptions: "scripts/ExportOptions-appstore.plist",
         simulatorName: "iPhone 17 Pro",
         asc: asc
     )
     let iphoneCmd = ReleaseEngine.testCommand(
         entry: iphoneEntry,
-        projectPath: "/tmp/harbor/apple/Harbor.xcodeproj",
-        derivedDataPath: "/tmp/harbor/.testfleet/DerivedData",
-        gardenPath: "/tmp/harbor/.claude/skills/xcode-garden/garden.py"
+        projectPath: "/tmp/fieldnote/apple/Fieldnote.xcodeproj",
+        derivedDataPath: "/tmp/fieldnote/.testfleet/DerivedData",
+        gardenPath: "/tmp/fieldnote/.claude/skills/xcode-garden/garden.py"
     )
     #expect(iphoneCmd.executable == "/usr/bin/python3")
     #expect(!iphoneCmd.args.contains("--ipad"))

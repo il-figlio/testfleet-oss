@@ -4,8 +4,8 @@ import Testing
 
 private func entry() -> AppEntry {
     AppEntry(
-        name: "Harbor", repoPath: "/tmp/none", project: "a.xcodeproj", scheme: "iPhone",
-        xcconfig: "a.xcconfig", exportOptions: "e.plist", simulatorName: "Harbor Test",
+        name: "Fieldnote", repoPath: "/tmp/none", project: "a.xcodeproj", scheme: "iPhone",
+        xcconfig: "a.xcconfig", exportOptions: "e.plist", simulatorName: "Fieldnote Test",
         asc: ASCConfig(appId: "1", issuerId: "i", betaGroup: "Friends")
     )
 }
@@ -25,7 +25,7 @@ private func failedRun(
     build: Int = 55
 ) -> RunRecord {
     RunRecord(
-        id: "run-a", appName: "Harbor", repoPath: "/tmp/none", mode: .ship, status: .failed, source: "gui",
+        id: "run-a", appName: "Fieldnote", repoPath: "/tmp/none", mode: .ship, status: .failed, source: "gui",
         buildNumber: build, version: "0.4.0", commit: commit,
         completedSteps: completed, failedStep: failedAt, logPath: "/tmp/none/full.log",
         testedCommit: completed.contains(.tests) ? commit : nil,
@@ -113,17 +113,17 @@ private func plan(
     let tmp = FileManager.default.temporaryDirectory.appendingPathComponent("testfleet-test-\(UUID().uuidString)", isDirectory: true)
     defer { try? FileManager.default.removeItem(at: tmp) }
 
-    let first = try RunStore.startRun(appName: "Harbor", repoPath: "/tmp/harbor", mode: .ship, source: "gui", buildNumber: 55, base: tmp)
+    let first = try RunStore.startRun(appName: "Fieldnote", repoPath: "/tmp/fieldnote", mode: .ship, source: "gui", buildNumber: 55, base: tmp)
     first.beginStep(.upload)
     first.completeStep(.upload)
     first.beginStep(.distribute)
     first.failStep(.distribute, error: "timed out")
 
     try await Task.sleep(for: .milliseconds(1100)) // run ids are stamped to the second
-    let second = try RunStore.startRun(appName: "Harbor", repoPath: "/tmp/harbor", mode: .ship, source: "gui", base: tmp)
+    let second = try RunStore.startRun(appName: "Fieldnote", repoPath: "/tmp/fieldnote", mode: .ship, source: "gui", base: tmp)
 
-    #expect(RunStore.resumableRun(appName: "Harbor", uploadedBuild: 55, base: tmp) == nil)
-    #expect(RunStore.resumableRun(appName: "Harbor", uploadedBuild: 55, excluding: second.record.id, base: tmp)?.id == first.record.id)
+    #expect(RunStore.resumableRun(appName: "Fieldnote", uploadedBuild: 55, base: tmp) == nil)
+    #expect(RunStore.resumableRun(appName: "Fieldnote", uploadedBuild: 55, excluding: second.record.id, base: tmp)?.id == first.record.id)
 }
 
 // MARK: Estimates
@@ -136,7 +136,7 @@ private func step(_ step: RunStep, _ status: String = "ok", from start: TimeInte
 private func timedRun(mode: RunMode = .ship, steps: [StepRecord], reviewAfter: TimeInterval? = nil, liveAfter: TimeInterval? = nil) -> RunRecord {
     let base = Date(timeIntervalSince1970: 1_796_300_000)
     return RunRecord(
-        id: UUID().uuidString, appName: "Harbor", repoPath: "/tmp/none", mode: mode, status: .succeeded, source: "gui",
+        id: UUID().uuidString, appName: "Fieldnote", repoPath: "/tmp/none", mode: mode, status: .succeeded, source: "gui",
         buildNumber: 55, version: "0.4.0", commit: "abc1234", steps: steps, logPath: "/tmp/none/full.log",
         reviewStartedAt: reviewAfter.map { base.addingTimeInterval($0) },
         liveAt: liveAfter.map { base.addingTimeInterval($0) }
@@ -188,7 +188,7 @@ private func timedRun(mode: RunMode = .ship, steps: [StepRecord], reviewAfter: T
     state.estimates[.archiving] = StepEstimate(typical: 188, low: 175, high: 196)
     state.estimates[.uploading] = StepEstimate(typical: 104, low: 96, high: 131)
     state.estimates[.review] = StepEstimate(typical: 380, low: 120, high: 900)
-    #expect(state.pipelineNote() == "About 11 min on this Mac, then Apple")
+    #expect(state.pipelineNote() == "Local estimate: 11 min before Apple processing")
     #expect(state.pipelineSteps[4].estimate == "2 to 15 min")
 
     let now = Date()
@@ -267,7 +267,7 @@ private func uploadedRun(status: RunStatus, inReview: Bool = true, live: Bool = 
     var completed: [RunStep] = [.preflight, .worktree, .tests, .archive, .upload]
     if live { completed.append(.distribute) }
     return RunRecord(
-        id: "run-u", appName: "Harbor", repoPath: "/tmp/none", mode: .ship, status: status, source: "gui",
+        id: "run-u", appName: "Fieldnote", repoPath: "/tmp/none", mode: .ship, status: status, source: "gui",
         buildNumber: 55, version: "0.4.0", commit: "abc1234",
         completedSteps: completed,
         steps: [
@@ -302,17 +302,17 @@ private func uploadedRun(status: RunStatus, inReview: Bool = true, live: Bool = 
     let tmp = FileManager.default.temporaryDirectory.appendingPathComponent("testfleet-test-\(UUID().uuidString)", isDirectory: true)
     defer { try? FileManager.default.removeItem(at: tmp) }
 
-    let run = try RunStore.startRun(appName: "Harbor", repoPath: "/tmp/harbor", mode: .ship, source: "gui", buildNumber: 55, base: tmp)
+    let run = try RunStore.startRun(appName: "Fieldnote", repoPath: "/tmp/fieldnote", mode: .ship, source: "gui", buildNumber: 55, base: tmp)
     run.beginStep(.upload)
-    #expect(RunStore.unfinishedUpload(appName: "Harbor", lastBuild: 54, base: tmp) == nil) // still uploading
+    #expect(RunStore.unfinishedUpload(appName: "Fieldnote", lastBuild: 54, base: tmp) == nil) // still uploading
     run.completeStep(.upload)
     run.beginStep(.distribute)
     // The app quit here: the record still says running.
-    #expect(RunStore.unfinishedUpload(appName: "Harbor", lastBuild: 54, base: tmp)?.buildNumber == 55)
+    #expect(RunStore.unfinishedUpload(appName: "Fieldnote", lastBuild: 54, base: tmp)?.buildNumber == 55)
     run.finish(status: .cancelled)
-    #expect(RunStore.unfinishedUpload(appName: "Harbor", lastBuild: 54, base: tmp)?.buildNumber == 55)
+    #expect(RunStore.unfinishedUpload(appName: "Fieldnote", lastBuild: 54, base: tmp)?.buildNumber == 55)
     // Once git has build 55 (someone finished it elsewhere), there is nothing to resume.
-    #expect(RunStore.unfinishedUpload(appName: "Harbor", lastBuild: 55, base: tmp) == nil)
+    #expect(RunStore.unfinishedUpload(appName: "Fieldnote", lastBuild: 55, base: tmp) == nil)
     #expect(RunStore.unfinishedUpload(appName: "Grove", lastBuild: 0, base: tmp) == nil)
 }
 

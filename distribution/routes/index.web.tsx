@@ -4,7 +4,7 @@ import { useState } from 'react'
 const repo = 'https://github.com/il-figlio/testfleet-oss'
 const command = 'curl -fsSL https://testfleet.roguelitelabs.xyz/install.sh | bash'
 const screens = [
-  { id: 'ready', name: 'Build overview', detail: 'Build 55 with its seven commits and estimated time for each release step.' },
+  { id: 'ready', name: 'Build overview', detail: 'Five commits are queued for build 82, including a recording recovery fix.' },
   { id: 'failed', name: 'Archive error', detail: 'A missing App Group stops the archive. TestFleet shows how to fix it and retry.' },
 ]
 
@@ -51,7 +51,7 @@ export default function Home() {
             <a className="shot" href={'/' + current.id + '.png'} aria-label="Open full-size screenshot">
               <img src={'/' + current.id + '.png'} width="1120" height="700" alt={'TestFleet on macOS. ' + current.detail} />
             </a>
-            <figcaption aria-live="polite">Harbor demo · {current.detail}</figcaption>
+            <figcaption aria-live="polite">Fieldnote demo · {current.detail}</figcaption>
           </figure>
         </section>
       </main>

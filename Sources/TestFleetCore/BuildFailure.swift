@@ -147,11 +147,11 @@ struct AppGroupIssue: Sendable {
                                         "Compare the assigned groups with the entitlements before making changes."],
                                 action: .developer)
         }
-        let retry = step == .archive ? "Retry Archive to refresh the profile." : "Refresh the provisioning profile and retry."
-        return BuildFailure(preview: "Missing App Group", title: "\(target) needs an App Group",
-                            summary: "The provisioning profile is missing a required App Group.",
+        let retry = step == .archive ? "Choose Retry Archive to request an updated profile." : "Refresh the provisioning profile and retry."
+        return BuildFailure(preview: "Missing App Group", title: "\(target) is missing App Group access",
+                            summary: "The signing profile excludes a group this target uses.",
                             steps: ["Open \(subject) in Apple Developer.",
-                                    "Under App Groups, select \(missing.joined(separator: ", ")) and save.",
+                                    "In App Groups, enable \(missing.joined(separator: ", ")) and save.",
                                     retry],
                             action: .developer)
     }

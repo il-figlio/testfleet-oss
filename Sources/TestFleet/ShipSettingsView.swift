@@ -152,7 +152,7 @@ private struct ShipSettingsForm: View {
 
     private func load() async {
         guard !model.isDemoMode else {
-            (groups, changesFolder) = (["Friends", "Internal"], "changes")
+            (groups, changesFolder) = (["Fieldnote Owner"], "changes")
             return
         }
         let app = item.app

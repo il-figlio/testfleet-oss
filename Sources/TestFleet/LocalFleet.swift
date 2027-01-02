@@ -80,7 +80,35 @@ struct LocalFleet: View {
     @State private var appleRepo: String?
     @State private var confirmHost = false
     @State private var custom = (try? JSONDecoder().decode([String].self,from:Data(contentsOf:LocalTools.scope)))?.isEmpty == false
+    #if DEBUG
+    // Keep screenshots independent of the host's projects and Apple accounts.
+    private func showExample(_ scene: String) {
+        let apps = DebugDemo.entries.enumerated().map { index, entry in
+            let project = LocalScan.Project(path: entry.repoPath + "/" + entry.project,
+                branch: "main", head: "f3b811e", dirty: 0, behind: 0, ahead: 0)
+            let builds = (0..<(7-index)).map { offset in
+                LocalScan.Build(path: "/Example/Builds/\(entry.name)/\(82-offset).xcarchive",
+                    kind: "Archive", number: String(82-offset), version: offset < 2 ? "1.3.0" : "1.2.0",
+                    purpose: offset == 0 ? "dry-run" : nil)
+            }
+            return LocalScan.Product(id: entry.name, name: entry.name, bundle: "com.example." + entry.name.lowercased(),
+                projects: [project], builds: builds)
+        }
+        custom = false
+        hub = nil
+        paired = false
+        scan = LocalScan(apps: apps, diagnostics: [], host: "Studio Mac", freeGB: 320,
+                         tools: [:], truncated: false, durationMs: 140)
+        detail = scene == "welcome-builds" ? apps.first : nil
+    }
+    #endif
     private func refresh() {
+        #if DEBUG
+        if let scene = ProcessInfo.processInfo.environment["TESTFLEET_DEMO"] {
+            showExample(scene)
+            return
+        }
+        #endif
         guard !busy else { return }
         busy = true
         message = ""

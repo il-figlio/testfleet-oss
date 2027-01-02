@@ -22,8 +22,8 @@ import Testing
 
 private func sampleEntry() -> AppEntry {
     AppEntry(
-        name: "Harbor", repoPath: "/tmp/none", project: "a.xcodeproj", scheme: "iPhone",
-        xcconfig: "a.xcconfig", exportOptions: "e.plist", simulatorName: "Harbor Test",
+        name: "Fieldnote", repoPath: "/tmp/none", project: "a.xcodeproj", scheme: "iPhone",
+        xcconfig: "a.xcconfig", exportOptions: "e.plist", simulatorName: "Fieldnote Test",
         asc: ASCConfig(appId: "1", issuerId: "i", betaGroup: "Friends")
     )
 }
@@ -31,7 +31,7 @@ private func sampleEntry() -> AppEntry {
 @MainActor @Test func pipelineStepsFollowThePhaseAndKeepStepTimes() {
     let state = AppReleaseState(app: sampleEntry())
     #expect(state.pipelineSteps.allSatisfy { $0.status == .pending })
-    #expect(state.pipelineSteps[0].fact == "iPhone scheme on Harbor Test")
+    #expect(state.pipelineSteps[0].fact == "iPhone scheme on Fieldnote Test")
     #expect(state.pipelineNote() == nil)
 
     state.runStartedAt = Date()
@@ -98,17 +98,17 @@ private func sampleEntry() -> AppEntry {
     // The engine sends a rough percent with every phase; Tests and Archive must not show it.
     state.setPhase(.testing, status: "Running tests (120 completed)…", pct: 42)
     state.stageStartedAt = now.addingTimeInterval(-382)
-    #expect(state.menuBarText(at: now) == "Harbor Tests 6:22")
+    #expect(state.menuBarText(at: now) == "Fieldnote Tests 6:22")
 
     state.setPhase(.uploading, status: "Uploading build 55 to App Store Connect…", pct: 5)
     state.stageStartedAt = now.addingTimeInterval(-12)
-    #expect(state.menuBarText(at: now) == "Harbor Upload 0:12")
+    #expect(state.menuBarText(at: now) == "Fieldnote Upload 0:12")
     state.setPhase(.uploading, status: "Uploading to App Store Connect…", pct: 62)
-    #expect(state.menuBarText(at: now) == "Harbor Upload 62%")
+    #expect(state.menuBarText(at: now) == "Fieldnote Upload 62%")
 
     state.setPhase(.review, status: "Beta App Review: WAITING_FOR_BETA_REVIEW")
     state.stageStartedAt = now.addingTimeInterval(-181)
-    #expect(state.menuBarText(at: now) == "Harbor Review 3:01")
+    #expect(state.menuBarText(at: now) == "Fieldnote Review 3:01")
 
     state.setPhase(.live, status: "Build 55 is live")
     #expect(state.menuBarText(at: now) == nil)
@@ -136,7 +136,7 @@ private func sampleEntry() -> AppEntry {
 
     state.setPhase(.failed, status: "Build 56 failed")
     #expect(state.buildMark() == .failed)
-    #expect(state.retryNote == "Retry starts at Upload. Steps that passed run again only if the branch has moved.")
+    #expect(state.retryNote == "Resume at Upload for this commit. A new commit restarts the checks.")
 
     state.setPhase(.live, status: "Build 56 (0.4.0) is live in TestFlight")
     #expect(state.buildMark() == .live)
@@ -198,6 +198,6 @@ private func sampleEntry() -> AppEntry {
     let state = AppReleaseState(app: sampleEntry())
     let step = StepEstimate(typical: 120, low: 110, high: 130)
     state.estimates = [.testing: step, .archiving: step, .uploading: step]
-    #expect(state.pipelineNote() == "About 6 min on this Mac, then Apple")
-    #expect(state.pipelineNote(isShort: true) == "About 6 min, then Apple")
+    #expect(state.pipelineNote() == "Local estimate: 6 min before Apple processing")
+    #expect(state.pipelineNote(isShort: true) == "Local estimate: 6 min")
 }
