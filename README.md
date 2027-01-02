@@ -1,5 +1,7 @@
 # TestFleet
 
+[Website](https://testfleet.roguelitelabs.xyz/) · [Preview options review](docs/preview-options.md)
+
 TestFleet is a macOS app and CLI for shipping iOS builds to TestFlight from your own Mac. It tests, archives and uploads the commit you pushed, then confirms with Apple that only you can install it. It can also list the projects, builds and machines you work with.
 
 ![Demo app Harbor with build 55 ready to ship](docs/ready.png)

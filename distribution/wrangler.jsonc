@@ -4,5 +4,5 @@
   "workers_dev": false,
   "preview_urls": false,
   "routes": [{"pattern": "testfleet.roguelitelabs.xyz", "custom_domain": true}],
-  "assets": {"directory": "./public", "html_handling": "none"}
+  "assets": {"directory": "./dist/static", "html_handling": "auto-trailing-slash"}
 }
