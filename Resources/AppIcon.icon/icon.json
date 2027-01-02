@@ -2,39 +2,7 @@
   "fill-specializations": [
     {
       "value": {
-        "linear-gradient": [
-          "extended-srgb:0.20392,0.21961,0.24706,1.00000",
-          "extended-srgb:0.07843,0.08627,0.10196,1.00000"
-        ],
-        "orientation": {
-          "start": {
-            "x": 0.5,
-            "y": 0
-          },
-          "stop": {
-            "x": 0.5,
-            "y": 1
-          }
-        }
-      }
-    },
-    {
-      "appearance": "dark",
-      "value": {
-        "linear-gradient": [
-          "extended-srgb:0.14902,0.16078,0.18039,1.00000",
-          "extended-srgb:0.04314,0.04706,0.05490,1.00000"
-        ],
-        "orientation": {
-          "start": {
-            "x": 0.5,
-            "y": 0
-          },
-          "stop": {
-            "x": 0.5,
-            "y": 1
-          }
-        }
+        "solid": "srgb:0.06667,0.06667,0.06667,1.00000"
       }
     }
   ],
@@ -43,43 +11,11 @@
       "layers": [
         {
           "glass": false,
-          "image-name": "Shade.svg",
-          "name": "Shade"
-        },
-        {
-          "glass": true,
-          "image-name": "Hull.svg",
-          "name": "Hull"
+          "image-name": "Aircraft.svg",
+          "name": "Aircraft"
         }
       ],
-      "shadow": {
-        "kind": "neutral",
-        "opacity": 0.5
-      },
-      "specular": true,
-      "translucency": {
-        "enabled": false,
-        "value": 0.5
-      }
-    },
-    {
-      "layers": [
-        {
-          "glass": true,
-          "image-name": "Gantry.svg",
-          "name": "Gantry"
-        },
-        {
-          "glass": true,
-          "image-name": "Keel.svg",
-          "name": "Keel"
-        }
-      ],
-      "shadow": {
-        "kind": "neutral",
-        "opacity": 0.5
-      },
-      "specular": true,
+      "specular": false,
       "translucency": {
         "enabled": false,
         "value": 0.5
@@ -87,8 +23,6 @@
     }
   ],
   "supported-platforms": {
-    "squares": [
-      "macOS"
-    ]
+    "squares": "shared"
   }
 }
