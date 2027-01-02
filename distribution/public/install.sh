@@ -4,8 +4,8 @@
 install_testfleet() (
   set -euo pipefail
   umask 077
-  revision=593c1fcb2b2f88aa7f0da938f0502cc777e09170
-  digest=62d4200a1f076aeee6e49b8066bfef9a771254c95c9162b9b42ce74c7a7cf613
+  revision=d429c10666fe76a1c7e6f7913f68e49e35bd8e99
+  digest=ef9b17d0aa5e9a1a7065f789f6723bd01a4b8ca85bc005a27955d462c8a5bfb4
   root="${TESTFLEET_INSTALL_ROOT:-$HOME}"
   app="$root/Applications/TestFleet.app"
   cli="$root/.local/bin/testfleet"
