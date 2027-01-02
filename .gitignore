@@ -30,3 +30,4 @@ xcuserdata/
 *.key
 *.mobileprovision
 __pycache__/
+.wrangler/

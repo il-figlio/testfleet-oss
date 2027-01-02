@@ -21,6 +21,16 @@ For an owner-only release, prepare the following.
 
 XcodeGen, the GitHub CLI, Tailscale and Peach are needed only for the features that use them.
 
+## Install on a Mac
+
+With Xcode installed and opened once, run the following in Terminal.
+
+```sh
+curl -fsSL https://testfleet.roguelitelabs.xyz/install.sh | bash
+```
+
+[Inspect the installer](distribution/public/install.sh) before running it. It checks the public 0.8.3 source archive against a pinned SHA-256 digest, builds locally and ad hoc signs the app. It installs `~/Applications/TestFleet.app` and `~/.local/bin/testfleet` without sudo. Add `~/.local/bin` to your PATH if needed. Existing app installations and destination links are left alone.
+
 ## Safe first steps
 
 **1. Scan a folder**
@@ -41,7 +51,7 @@ swift build
 TESTFLEET_DEMO=ready .build/debug/TestFleet
 ```
 
-**3. Install**
+**3. Optional system-wide install from a checkout**
 
 ```sh
 ./install.sh
